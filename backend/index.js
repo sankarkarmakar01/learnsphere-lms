@@ -24,9 +24,13 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 //* Middlewares
+const clientOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",").map((url) => url.trim())
+  : ["http://localhost:5173"];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: clientOrigins,
     credentials: true,
   })
 );

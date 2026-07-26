@@ -2,10 +2,15 @@ const Chat = require("../models/chat.model");
 
 const configureSocket = (server) => {
   const { Server } = require("socket.io");
+  
+  const clientOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",").map((url) => url.trim())
+    : ["http://localhost:5173"];
+
   //* Enhanced CORS configuration
   const io = new Server(server, {
     cors: {
-      origin: "http://localhost:5173", //^ Update if your client runs on different port
+      origin: clientOrigins,
       methods: ["GET", "POST"],
       credentials: true,
     },
